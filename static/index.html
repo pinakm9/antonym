@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Antonym Finder</title>
+  </head>
+  <body>
+    <h1>Antonym Finder</h1>
+
+    <input id="wordInput" type="text" placeholder="Enter a word" />
+    <button onclick="getAntonyms()">Get antonyms</button>
+
+    <h2>Result</h2>
+    <pre id="result"></pre>
+
+    <script>
+      async function getAntonyms() {
+        const word = document.getElementById('wordInput').value.trim();
+        const resp = await fetch('/antonym?word=' + encodeURIComponent(word));
+        const data = await resp.json();
+
+        if (!resp.ok) {
+          document.getElementById('result').textContent =
+            'Error: ' + (data.detail || resp.status);
+          return;
+        }
+
+        if (data.count === 0) {
+          document.getElementById('result').textContent =
+            'No antonyms found for "' + data.word + '".';
+        } else {
+          document.getElementById('result').textContent =
+            'Antonyms: ' + data.antonyms.join(', ');
+        }
+      }
+    </script>
+  </body>
+</html>
